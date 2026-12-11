@@ -15,6 +15,9 @@ offline for solo play.
 ![Java](https://img.shields.io/badge/Java-21-e76f00)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ed)
 
+**[Live demo →](https://subhranshu28-tech.github.io/type-velocity/)** — the static
+build runs on GitHub Pages in Local mode (no Java API).
+
 ---
 
 ## Quick start
@@ -196,6 +199,32 @@ docker-compose.yml        one-command app + persistent leaderboard volume
 
 Corrupt or unavailable storage is handled gracefully; the app still works for
 the session. The Java leaderboard is optional and separate.
+
+---
+
+## Deployment
+
+### GitHub Pages (static demo)
+
+The site is published from the `gh-pages` branch, which holds the built `dist/`
+output (including `.nojekyll`) rather than source. Republish after changes:
+
+```bash
+./scripts/publish-pages.sh
+```
+
+That builds, commits the output to an orphan `gh-pages` branch and force-pushes
+it. Pages serves it at
+<https://subhranshu28-tech.github.io/type-velocity/>.
+
+The Pages deployment has no Java process, so the dashboard leaderboard shows
+**Local mode** and all progress stays in the visitor's LocalStorage. Run the
+Docker image for the shared leaderboard.
+
+### Full stack
+
+`docker compose up --build` publishes both the app and the Java scores API on
+port 8080. The `scores` named volume keeps the leaderboard across restarts.
 
 ---
 
