@@ -1,0 +1,8 @@
+node_modules
+dist
+*.tsbuildinfo
+*.local
+*.log
+.DS_Store
+data/
+.antigem/
